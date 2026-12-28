@@ -1,0 +1,5 @@
+month,made_on,model,forecast,low_95,high_95,actual,error
+2026-12,2026-12-28,SARIMAX,2411922,2369594,2455006,,
+2026-12,2026-12-28,SARIMAX with ramp,2424373,2381961,2467540,,
+2026-12,2026-12-28,Naive,2402152,,,,
+2026-12,2026-12-28,Repeat last month,2418399,,,,
