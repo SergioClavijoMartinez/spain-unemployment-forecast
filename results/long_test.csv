@@ -1,0 +1,5 @@
+period,months,SARIMAX,SARIMA,Naive,p_value_sarimax_vs_naive,p_value_sarimax_vs_sarima,months_won_pct
+Last 25 months,25,9.3,13.7,10.6,0.306,0.038,44
+"Since 2013, without the pandemic",133,16.1,18.2,19.0,0.027,0.122,54
+"The same, also without 2013",121,15.3,17.2,15.9,0.603,0.126,50
+"Since 2013, everything",167,27.0,25.4,37.2,0.0,0.413,57
