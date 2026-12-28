@@ -35,11 +35,17 @@ def one_year(year):
     return rows
 
 
-def diebold_mariano(error_a, error_b):
-    """If the p-value is small, the difference between two models is not luck"""
-    d = error_a.abs() - error_b.abs()
+def diebold_mariano(error_a, error_b, lags=4):
+    """If the p-value is small, it is hard to explain the difference only with luck"""
+    d = (error_a.abs() - error_b.abs()).to_numpy()
     n = len(d)
-    t = d.mean() / np.sqrt(d.var(ddof=0) / n) * np.sqrt((n - 1) / n)
+    c = d - d.mean()
+    # the good months of a model come together, so they are not separate tests
+    # the variance also counts how each month looks like the 4 before (Newey-West)
+    var = (c @ c) / n
+    for k in range(1, lags + 1):
+        var += 2 * (1 - k / (lags + 1)) * (c[k:] @ c[:-k]) / n
+    t = d.mean() / np.sqrt(var / n) * np.sqrt((n - 1) / n)
     return 2 * stats.t.sf(abs(t), n - 1)
 
 

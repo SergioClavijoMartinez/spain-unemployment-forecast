@@ -1,5 +1,7 @@
+import numpy as np
 import pandas as pd
 import pytest
+import statsmodels.api as sm
 
 from long_test import diebold_mariano
 from models import fit, forecast, load, naive, variables
@@ -30,9 +32,18 @@ def test_naive_repeats_the_change_of_last_year():
 
 
 def test_diebold_mariano():
-    small, big = pd.Series([1, -2, 1, 2, -1, 1.5] * 5), pd.Series([5, -6, 4, 7, -5, 6.5] * 5)
+    rng = np.random.default_rng(1)
+    small, big = pd.Series(rng.normal(0, 1, 100)), pd.Series(rng.normal(0, 5, 100))
     assert diebold_mariano(small, big) < 0.001
-    assert diebold_mariano(small, small.sample(frac=1, random_state=1).reset_index(drop=True)) > 0.05
+    assert diebold_mariano(small, pd.Series(rng.normal(0, 1, 100))) > 0.05
+
+
+def test_diebold_mariano_is_the_same_as_statsmodels():
+    p = pd.read_csv('results/long_test_months.csv')
+    a, b = p['actual'] - p['SARIMAX'], p['actual'] - p['Naive']
+    other = sm.OLS((a.abs() - b.abs()).to_numpy(), np.ones(len(a))).fit(
+        cov_type='HAC', cov_kwds={'maxlags': 4, 'use_correction': True}, use_t=True)
+    assert diebold_mariano(a, b) == pytest.approx(other.pvalues[0])
 
 
 def test_live_forecasts_have_the_date_before_the_figure():
