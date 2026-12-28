@@ -40,7 +40,7 @@ The last row looks like a clear win, but it comes from the pandemic: the simple 
 
 ![Error by year](figures/long_test.png)
 
-**I can't prove that the model is always better, and in quiet years a simple rule is just as good.** Around 80% of the advantage without the pandemic comes from 2013, when unemployment stopped going up and started going down. The rule copies the year before, so it takes a whole year to notice a change, and the model notices it sooner. That is what the model is for. Against the SARIMA, which doesn't use the affiliates, it wins by about 2,000 people, but that isn't clear either (p-value of 0.07).
+**I can't prove that the model is always better, and in quiet years a simple rule is just as good.** Around 80% of the advantage without the pandemic comes from 2013, when unemployment stopped going up and started going down. The rule copies the year before, so it takes a whole year to notice a change, and the model notices it sooner. That is what the model is for. Against the SARIMA, which doesn't use the affiliates, it wins by about 2,000 people, but that isn't clear either (p-value of 0.07, or 0.12 in another processor).
 
 **A mistake I fixed:** in a first version the p-value of the second row was 0.03, and it looked like a clear win. But the good months of a model come together, so they are not 133 separate tests. Taking that into account it goes up to 0.11.
 
@@ -55,6 +55,7 @@ The last row looks like a clear win, but it comes from the pandemic: the simple 
 - The type of SARIMAX was chosen with data until October 2024. The long test estimates it again every year, but it doesn't choose the type again.
 - The end of the COVID variable (June 2021) was decided afterwards. It mostly affects the months of the pandemic.
 - The 95% intervals are too wide, probably because the pandemic made the model expect big jumps: outside of it, a margin like that contains almost 99% of the months. They also don't include the error of predicting the affiliates.
+- The numbers change a bit from one computer to another, because the optimiser stops in a slightly different place. With other processors the November forecast moved up to 2,600 people (6,000 without the last correction) and the p-value of 0.11 went up to 0.15. The conclusions are the same.
 - The November forecast was made before the figure, but it was uploaded to GitHub later, so it can't be checked from outside. The December one can.
 
 ## Structure
